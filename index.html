@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Andrea ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+background:linear-gradient(-45deg,#ff4e88,#ff9eb5,#ff1e5a,#ff7fa3);
+background-size:400% 400%;
+animation:gradientBG 12s ease infinite;
+color:white;
+overflow:hidden;
+}
+
+@keyframes gradientBG{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* ================= INICIO ================= */
+
+.start-screen{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+padding:20px;
+}
+
+.start-card{
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(20px);
+padding:50px 40px;
+border-radius:30px;
+box-shadow:0 25px 60px rgba(0,0,0,0.4);
+text-align:center;
+max-width:600px;
+width:100%;
+animation:fadeIn 1.2s ease;
+}
+
+.start-card h1{
+font-size:clamp(1.8rem,4vw,2.5rem);
+margin-bottom:35px;
+line-height:1.4;
+}
+
+.start-btn{
+padding:16px 60px;
+border:none;
+border-radius:50px;
+background:linear-gradient(45deg,#ffffff,#ffd1dc);
+color:#ff2e63;
+font-size:1.2em;
+font-weight:600;
+cursor:pointer;
+transition:0.3s;
+box-shadow:0 10px 30px rgba(0,0,0,0.3);
+}
+
+.start-btn:hover{
+transform:scale(1.1);
+}
+
+/* ================= CONTENIDO PRINCIPAL ================= */
+
+.container{
+display:none;
+flex-direction:column;
+align-items:center;
+gap:25px;
+text-align:center;
+padding:20px;
+}
+
+.typewriter{
+font-size:clamp(2rem,6vw,3rem);
+border-right:3px solid white;
+white-space:nowrap;
+overflow:hidden;
+width:0;
+animation:typing 3s steps(20) forwards, blink .7s infinite;
+}
+
+@keyframes typing{
+to{width:12ch;}
+}
+
+@keyframes blink{
+50%{border-color:transparent;}
+}
+
+.question{
+font-size:clamp(1.3rem,4vw,1.8rem);
+}
+
+.buttons{
+position:relative;
+width:320px;
+height:180px;
+}
+
+button{
+padding:15px 35px;
+font-size:1.1em;
+border:none;
+border-radius:40px;
+cursor:pointer;
+position:absolute;
+transition:0.3s;
+box-shadow:0 8px 25px rgba(0,0,0,0.3);
+}
+
+.yes{
+background:white;
+color:#ff2e63;
+left:30px;
+top:80px;
+}
+
+.yes:hover{
+transform:scale(1.15);
+}
+
+.no{
+background:#ff2e63;
+color:white;
+left:180px;
+top:80px;
+}
+
+/* ================= RESULTADO ================= */
+
+.result{
+position:fixed;
+inset:0;
+display:none;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+padding:20px;
+background:rgba(0,0,0,0.4);
+backdrop-filter:blur(8px);
+}
+
+.result h1{
+font-size:clamp(1.8rem,5vw,2.5rem);
+margin-bottom:15px;
+animation:fadeIn 1.5s ease;
+}
+
+.result p{
+font-size:1.2rem;
+margin-bottom:20px;
+animation:fadeIn 2s ease;
+}
+
+.result img{
+width:280px;
+max-width:90%;
+border-radius:20px;
+box-shadow:0 0 40px rgba(255,255,255,0.6);
+animation:zoomIn 1.5s ease;
+}
+
+@keyframes zoomIn{
+from{transform:scale(0.7);opacity:0;}
+to{transform:scale(1);opacity:1;}
+}
+
+@keyframes fadeIn{
+from{opacity:0;transform:translateY(20px);}
+to{opacity:1;transform:translateY(0);}
+}
+
+/* ================= CORAZONES ================= */
+
+.heart{
+position:absolute;
+animation:float 6s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh) scale(1);opacity:1;}
+to{transform:translateY(-10vh) scale(1.5);opacity:0;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- PANTALLA INICIO -->
+<div class="start-screen" id="startScreen">
+  <div class="start-card">
+    <h1>Si me amas aplasta en el botón</h1>
+    <button class="start-btn" onclick="start()">Abrir</button>
+  </div>
+</div>
+
+<!-- PREGUNTA -->
+<div class="container" id="mainContent">
+  <h1 class="typewriter">Amorcito ❤️</h1>
+  <div class="question">¿Quieres ser mi San Valentín?</div>
+
+  <div class="buttons" id="buttonArea">
+    <button class="yes" onclick="yesClick()">Sí 💖</button>
+    <button class="no" id="noBtn">No 💔</button>
+  </div>
+</div>
+
+<!-- RESULTADO -->
+<div class="result" id="result">
+  <h1>Sabía que me dirías que sí 💖</h1>
+  <p>Eres lo mejor que me ha pasado, Te amo 💕</p>
+
+  <!-- CAMBIA POR TU FOTO -->
+  <img src="C:\Users\josue\Desktop\index\foto.jpeg">
+</div>
+
+<script>
+const noBtn = document.getElementById("noBtn");
+const area = document.getElementById("buttonArea");
+
+/* Botón NO imposible */
+function moveButton(){
+const areaRect = area.getBoundingClientRect();
+const maxX = areaRect.width - noBtn.offsetWidth;
+const maxY = areaRect.height - noBtn.offsetHeight;
+
+noBtn.style.left = Math.random()*maxX + "px";
+noBtn.style.top = Math.random()*maxY + "px";
+}
+
+noBtn.addEventListener("mousemove", moveButton);
+noBtn.addEventListener("touchstart", function(e){
+e.preventDefault();
+moveButton();
+});
+
+/* Iniciar */
+function start(){
+document.getElementById("startScreen").style.display="none";
+document.getElementById("mainContent").style.display="flex";
+}
+
+/* Cuando dice sí */
+function yesClick(){
+document.getElementById("mainContent").style.display="none";
+document.getElementById("result").style.display="flex";
+createHearts();
+}
+
+/* Corazones animados */
+function createHearts(){
+setInterval(()=>{
+const heart = document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*30+20+"px";
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),6000);
+},200);
+}
+</script>
+
+</body>
+</html>
